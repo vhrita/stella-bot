@@ -1,6 +1,6 @@
 /**
  * Tipos centralizados para o sistema Stella Bot
- * 
+ *
  * Convenção:
  * - interface: Para objetos que podem ser estendidos/implementados
  * - type: Para unions, intersections e utilitários
@@ -39,7 +39,7 @@ export interface ImageStats {
  */
 export interface TaskProgress {
   task_id: string;
-  status: 'pending' | 'processing' | 'completed' | 'failed' | 'cancelled';
+  status: "pending" | "processing" | "completed" | "failed" | "cancelled";
   message: string;
   progress: number;
   current_step: number;
@@ -60,7 +60,7 @@ export interface TaskProgress {
 export type ProgressCallback = (progress: TaskProgress) => void;
 
 /**
- * Interface unificada para metadados de imagem (local-ai + n8n)
+ * Interface unificada para metadados de imagem (local-ai + n8n + image-api)
  */
 export interface ImageMetadata {
   model: string;
@@ -82,10 +82,15 @@ export interface ImageMetadata {
 export interface ProcessedImageData {
   imageBuffer?: Buffer | null;
   imageUrl?: string;
-  type: 'url' | 'base64' | 'buffer';
+  type: "url" | "base64" | "buffer";
   metadata: ImageMetadata;
   error?: {
-    type: 'content_policy_violation' | 'api_error' | 'timeout' | 'processing_failed' | 'cancelled';
+    type:
+      | "content_policy_violation"
+      | "api_error"
+      | "timeout"
+      | "processing_failed"
+      | "cancelled";
     reason: string;
   };
 }
@@ -116,4 +121,4 @@ export interface LocalAIResponse {
 }
 
 // Re-export TaskProgressMonitor para evitar import circular
-export type { TaskProgressMonitor } from './progress-monitor.js';
+export type { TaskProgressMonitor } from "./progress-monitor.js";
